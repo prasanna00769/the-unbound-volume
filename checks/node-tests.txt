@@ -1,0 +1,30 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> volume@1.0.0 test
+> node --test tests/*.mjs
+
+✔ 24 priced editions (24.747341ms)
+✔ delivery boundary (0.408083ms)
+✔ exact coupon breakdown (1.772585ms)
+✔ merge, persist, rehydrate, change edition, remove coupon and empty (10.537813ms)
+✔ minimums, caps, normalization and expiry (0.885957ms)
+✔ delivery before coupon, no negative totals (0.353622ms)
+✔ edition and quantity changes remove ineligible offers (0.491219ms)
+✔ COD threshold and UPI syntax (0.668591ms)
+✔ mock card networks, errors and expiry (2.941451ms)
+✔ address validation (0.489014ms)
+✔ independent immutable receipts (1.239979ms)
+✔ delivery costs ₹49 through ₹999 and is free from ₹1,000 (0.195095ms)
+✔ separate editions, decrement, remove and clear coupon with last item (0.297266ms)
+✔ percentage discounts round once, replace flat deals and cap at ₹300 or ₹500 (0.157114ms)
+✔ expiry switches at midnight in India (0.115737ms)
+✔ persisted bad lines cannot break totals or grant a fake coupon (2.51361ms)
+✔ text and keyboard outline contrast against paper backgrounds (0.472684ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 311.51345

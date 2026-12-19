@@ -1,0 +1,61 @@
+PASS empty checkout redirects to bag
+PASS direct success cannot fabricate a receipt
+PASS 12 cover images
+PASS Catalogue 360px 
+PASS Catalogue 390px 
+PASS Catalogue 768px 
+PASS Catalogue 1024px 
+PASS Catalogue 1440px 
+PASS empty search
+PASS Price: low to high
+PASS Price: high to low
+PASS Highest discount
+PASS category filter
+PASS editions and count
+PASS Bag 360px 
+PASS Bag 390px 
+PASS Bag 768px 
+PASS Bag 1024px 
+PASS Bag 1440px 
+PASS Coupons 360px 
+PASS Coupons 390px 
+PASS Coupons 768px 
+PASS Coupons 1024px 
+PASS Coupons 1440px 
+PASS highest saving wins
+PASS coupon error BAD
+PASS coupon error VOLUME20
+PASS refresh bag with coupon
+PASS invalidation after removal
+PASS blank UPI disabled
+PASS app valid
+PASS unsaved address disabled
+PASS new address selected
+PASS editing locks payment
+PASS card incomplete and grouped
+PASS valid mock card
+PASS Checkout 360px 
+PASS Checkout 390px 
+PASS Checkout 768px 
+PASS Checkout 1024px 
+PASS Checkout 1440px 
+PASS bank required
+PASS bank selected
+PASS COD selected
+PASS payment reset on refresh
+PASS processing lock
+PASS failed payment preserves bag
+PASS duplicate clicks produced exactly one receipt
+PASS receipt amount and quantities
+PASS Success 360px 
+PASS Success 390px 
+PASS Success 768px 
+PASS Success 1024px 
+PASS Success 1440px 
+PASS receipt refresh
+PASS continue shopping clears state
+PASS Card receipt
+PASS Net banking receipt
+PASS Cash on delivery receipt
+PASS old order not displayed on a new direct link
+DONE

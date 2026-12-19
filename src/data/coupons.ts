@@ -1,0 +1,42 @@
+export const vouchers = [
+  {
+    code: "FIRSTCHAPTER",
+    title: "The opening chapter",
+    min: 499,
+    cap: 100,
+    percent: 0,
+    expires: "2028-03-31",
+  },
+  {
+    code: "BOOKWORM15",
+    title: "The avid reader",
+    min: 799,
+    cap: 300,
+    percent: 15,
+    expires: "2028-06-30",
+  },
+  {
+    code: "LIBRARY200",
+    title: "Build your library",
+    min: 1499,
+    cap: 200,
+    percent: 0,
+    expires: "2028-09-30",
+  },
+  {
+    code: "VOLUME20",
+    title: "The collected works",
+    min: 1999,
+    cap: 500,
+    percent: 20,
+    expires: "2028-12-31",
+  },
+  {
+    code: "CLASSIC50",
+    title: "A timeless favourite",
+    min: 299,
+    cap: 50,
+    percent: 0,
+    expires: "2028-04-30",
+  },
+];

@@ -1,0 +1,331 @@
+.flow {
+  padding-top: 28px;
+  line-height: 1.65;
+}
+.flow h1,
+.receipt h1 {
+  margin: 16px 0;
+}
+.flow :is(h2, h3) {
+  margin: 18px 0 12px;
+}
+.flow button,
+.receipt button {
+  padding: 0 18px;
+}
+.flow input:not([type="radio"]),
+.flow select {
+  border: 1px solid var(--gold);
+  background: #fffcf4;
+  width: 100%;
+  min-width: 0;
+  padding: 0 10px;
+  display: block;
+  margin-top: 4px;
+}
+.flow label {
+  display: block;
+  border: none;
+  padding: 0;
+  background: none;
+  font-size: 13px;
+  min-width: 0;
+}
+.entry,
+.notice,
+.address,
+.due,
+.picks {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.entry {
+  max-width: 550px;
+  margin: 16px 0;
+}
+.entry button {
+  white-space: nowrap;
+}
+.entry input:not([type="radio"]) {
+  margin: 0;
+}
+.notice,
+.due {
+  justify-content: space-between;
+  border-top: var(--rule);
+  padding: 14px 0;
+}
+.notice {
+  background: var(--paper);
+  padding: 6px 16px;
+}
+[role="alert"] {
+  color: var(--wine);
+  font-weight: bold;
+}
+.vouchers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 1fr));
+  gap: 20px;
+}
+.voucher,
+.receipt {
+  background: var(--paper);
+  border: 4px double var(--gold);
+  padding: 26px;
+  outline: 1px dashed #96774799;
+  outline-offset: -10px;
+}
+.voucher h3 {
+  letter-spacing: 1px;
+  color: var(--wine);
+  border-bottom: var(--rule);
+  padding-bottom: 10px;
+}
+.voucher p {
+  margin-bottom: auto;
+}
+.voucher button,
+.voucher b {
+  margin-top: 16px;
+}
+.voucher:first-child:has(button) {
+  border-color: var(--green);
+}
+.checkout aside {
+  position: sticky;
+  top: 15px;
+  max-height: calc(100dvh - 65px);
+  overflow: auto;
+}
+.checkout fieldset {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.checkout section {
+  border-top: var(--rule);
+  padding-bottom: 24px;
+}
+.address label {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.address input {
+  width: 18px;
+  flex: none;
+  accent-color: var(--wine);
+}
+.picks {
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.picks button {
+  border: var(--rule);
+  color: var(--ink);
+  background: transparent;
+  padding: 0 12px;
+}
+.picks button[aria-pressed="true"],
+.picks button:hover:enabled {
+  background: var(--green);
+  color: white;
+}
+.flow button:disabled {
+  opacity: 0.55;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.paymentBar button {
+  width: 100%;
+}
+.receipt {
+  max-width: 650px;
+  text-align: center;
+  margin: 42px auto 0;
+  overflow-wrap: anywhere;
+}
+.receipt ul {
+  list-style: none;
+  border-block: var(--rule);
+  padding: 16px 0;
+  line-height: 1.9;
+}
+.receipt button {
+  margin: auto;
+}
+.seal {
+  margin: 4px auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 47% 52% 46% 50%;
+  width: 76px;
+  height: 76px;
+  font-size: 36px;
+  background: var(--wine);
+  color: var(--paper);
+  outline: 4px double #d1a969;
+  outline-offset: -9px;
+  box-shadow: 1px 4px #45111b;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .seal {
+    animation: stamp 0.5s ease-out;
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-17deg) scale(1.4);
+  }
+  70% {
+    transform: scale(0.94);
+  }
+}
+@media (max-width: 900px) {
+  .checkout {
+    padding-bottom: 185px;
+  }
+  .checkout aside {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .paymentBar {
+    position: fixed;
+    bottom: var(--foot);
+    left: 0;
+    width: 100%;
+    padding: 4px 5% 10px;
+    background: var(--paper);
+    border-top: 3px double var(--gold);
+    z-index: 4;
+  }
+  .paymentBar p,
+  .due {
+    margin: 0;
+    padding: 6px 0;
+    border: none;
+  }
+  .checkout input,
+  .checkout button,
+  .checkout select {
+    scroll-margin-bottom: 200px;
+  }
+}
+@media (max-width: 520px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .flow input:not([type="radio"]),
+  .flow select {
+    font-size: 16px;
+  }
+  .entry button {
+    padding: 0 10px;
+  }
+  .receipt {
+    padding: 24px 14px;
+  }
+  .receipt p {
+    font-size: 12px;
+  }
+}
+.flow h1,
+.receipt h1 {
+  margin: 12px 0 16px;
+}
+.flow .picks button {
+  border: 1px solid var(--gold);
+}
+.flow .voucher small {
+  line-height: 1.65;
+  font-size: 11px;
+}
+.voucher button {
+  align-self: stretch;
+}
+.flow .voucher h3 {
+  font-size: clamp(22px, 2vw, 27px);
+}
+.flow .address label {
+  cursor: pointer;
+}
+.flow .address input[type="radio"] {
+  flex: none;
+  width: 20px;
+}
+.address + .address {
+  margin-top: 12px;
+}
+.flow .paymentBar button:disabled {
+  background: #665345;
+  color: white;
+  opacity: 1;
+}
+.paymentBar p {
+  font-size: 13px;
+}
+.flow .picks button:disabled {
+  color: #725f4d;
+  opacity: 1;
+  border-style: dashed;
+}
+@media (min-width: 901px) {
+  .checkout aside {
+    padding: 18px 22px;
+  }
+  .checkout aside h2 {
+    margin: 0 0 10px;
+  }
+  .checkout aside p {
+    margin: 12px 0;
+  }
+  .checkout .paymentBar {
+    background: var(--paper);
+    position: sticky;
+    bottom: 0;
+  }
+}
+@media (max-width: 520px) {
+  .flow {
+    padding-top: 12px;
+  }
+  .voucher {
+    padding: 20px;
+  }
+  .flow .picks button {
+    padding: 0 10px;
+  }
+  .flow .address button {
+    padding: 0 6px;
+  }
+  .flow .paymentBar p {
+    line-height: 1.45;
+  }
+  .receipt .seal {
+    width: 62px;
+    height: 62px;
+  }
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  .checkout aside {
+    max-height: calc(100dvh - 265px);
+    min-height: 250px;
+  }
+  .checkout .paymentBar {
+    bottom: -18px;
+    padding-bottom: 12px;
+  }
+  .checkout aside p {
+    margin: 7px 0;
+  }
+}

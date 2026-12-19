@@ -1,0 +1,17 @@
+<!doctype html><title>Responsive review</title
+><style>
+  body {
+    margin: 0;
+  }
+  iframe {
+    display: block;
+    border: none;
+  }
+</style>
+<iframe title="Bookshop" src="/"></iframe>
+<script>
+  const frame = document.querySelector("iframe");
+  const args = new URLSearchParams(location.search);
+  frame.width = Number(args.get("w")) || 390;
+  frame.height = Number(args.get("h")) || 844;
+</script>
