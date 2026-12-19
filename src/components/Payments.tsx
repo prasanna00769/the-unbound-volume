@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { validUpi, cardErrors, network, type Card } from "../utils/payment";
-export type Payment = { label: string; fail?: boolean };
+export type Payment =
+  | { kind: "upi"; label: string; id: string }
+  | { kind: "card" | "bank" | "cod"; label: string };
 type Props = { choose: (value: Payment | null) => void };
 const apps = ["Google Pay", "PhonePe", "Paytm"];
 const banks = [
@@ -41,37 +43,38 @@ function Picks({
 function Upi({ choose }: Props) {
   const [app, set] = useState(""),
     [id, write] = useState("");
+  const error = !id.trim()
+    ? "Enter a mock UPI ID for any UPI payment, e.g. reader@upi."
+    : !validUpi(id)
+      ? "Invalid UPI ID. Use a format like reader@upi."
+      : "";
+
+  function update(nextApp: string, nextId: string) {
+    set(nextApp);
+    write(nextId);
+    choose({
+      kind: "upi",
+      label: nextApp ? "UPI · " + nextApp : "UPI",
+      id: nextId,
+    });
+  }
   return (
     <>
-      <Picks
-        items={apps}
-        value={app}
-        pick={(a) => {
-          set(a);
-          write("");
-          choose({ label: "UPI · " + a });
-        }}
-      />
+      <Picks items={apps} value={app} pick={(a) => update(a, id)} />
       <label>
-        Or enter a UPI ID
+        UPI ID (required)
         <input
-          aria-invalid={!!id && !validUpi(id)}
+          required
+          aria-invalid={!!error}
+          aria-describedby="upi-feedback"
           placeholder="reader@upi"
           value={id}
-          onChange={(e) => {
-            const v = e.target.value;
-            write(v);
-            set("");
-            choose(
-              validUpi(v)
-                ? { label: "UPI", fail: v.trim().toLowerCase() === "fail@upi" }
-                : null,
-            );
-          }}
+          onChange={(e) => update(app, e.target.value)}
         />
       </label>
-      {id && !validUpi(id) && <p role="alert">Use a UPI ID like reader@upi.</p>}
-      <p>Use fail@upi to simulate a declined payment.</p>
+      <p id="upi-feedback" aria-live="polite">
+        {error || "Use fail@upi to simulate a declined payment."}
+      </p>
     </>
   );
 }
@@ -79,7 +82,7 @@ function Banking({ choose }: Props) {
   const [bank, set] = useState("");
   function pick(v: string) {
     set(v);
-    choose(v ? { label: "Net banking · " + v } : null);
+    choose(v ? { kind: "bank", label: "Net banking · " + v } : null);
   }
   return (
     <>
@@ -122,7 +125,7 @@ function CardForm({ choose }: Props) {
     choose(
       Object.values(cardErrors(next)).some(Boolean)
         ? null
-        : { label: network(next.number) + " card" },
+        : { kind: "card", label: network(next.number) + " card" },
     );
   }
   return (
@@ -170,7 +173,7 @@ export function Payments({ choose, allowed }: Props & { allowed: boolean }) {
             onClick={() => {
               if (method === m) return;
               set(m);
-              choose(m === cod ? { label: cod } : null);
+              choose(m === cod ? { kind: "cod", label: cod } : null);
             }}
           >
             {m}

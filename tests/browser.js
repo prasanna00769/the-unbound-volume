@@ -159,8 +159,27 @@ async function run() {
   await until(() => find(".paymentBar"));
   const pay = () => find(".paymentBar button");
   assert(pay().disabled, "blank UPI disabled");
-  await click(button("Google Pay"));
-  assert(!pay().disabled, "app valid");
+  const upi = () => find('[placeholder="reader@upi"]');
+  const feedback = () => find("#upi-feedback").textContent;
+  for (const app of ["Google Pay", "PhonePe", "Paytm"]) {
+    await click(button(app));
+    assert(pay().disabled && feedback().includes("reader@upi"), app + " requires ID");
+    await fill(upi(), "bad@@upi");
+    assert(pay().disabled && feedback().includes("Invalid"), app + " rejects invalid ID");
+    await fill(upi(), "reader@upi");
+    assert(!pay().disabled && button(app).getAttribute("aria-pressed") === "true",
+      app + " accepts ID and stays selected");
+    await fill(upi(), "  ");
+    assert(pay().disabled, app + " rejects whitespace");
+    await fill(upi(), "");
+  }
+  await fill(upi(), "reader@upi");
+  await click(button("Card"));
+  assert(pay().disabled, "switching away discards UPI validity");
+  await click(button("UPI"));
+  assert(pay().disabled && !upi().value, "returning requires a fresh ID");
+  await fill(upi(), "reader@upi");
+  assert(!pay().disabled, "manual UPI accepts a valid ID");
   await click(button("Add address"));
   assert(pay().disabled, "unsaved address disabled");
   const address = all(".fields input");
@@ -204,7 +223,9 @@ async function run() {
     pay().disabled && !localStorage.getItem(key).includes("4111"),
     "payment reset on refresh",
   );
-  await fill(find('[placeholder="reader@upi"]'), "fail@upi");
+  await fill(upi(), "fail@upi");
+  await click(button("Google Pay"));
+  assert(upi().value === "fail@upi", "app selection cannot bypass simulated decline");
   await click(pay());
   assert(pay().disabled, "processing lock");
   await until(() => button("Retry payment"));
@@ -213,7 +234,9 @@ async function run() {
       find("nav strong").textContent === "2",
     "failed payment preserves bag",
   );
-  await fill(find('[placeholder="reader@upi"]'), "reader@upi");
+  await fill(upi(), "");
+  assert(pay().disabled, "retry requires an ID");
+  await fill(upi(), "reader@upi");
   let receipts = 0;
   const history = frame.contentWindow.history;
   const original = history.replaceState.bind(history);
@@ -226,6 +249,8 @@ async function run() {
   target.click();
   await until(() => find(".receipt"));
   assert(receipts === 1, "duplicate clicks produced exactly one receipt");
+  assert(find(".receipt").textContent.includes("UPI · Google Pay") &&
+    !JSON.stringify(history.state).includes("reader@upi"), "retry retains app and omits ID");
   const id = find(".receipt").innerText.match(/UV-[A-F0-9-]+/)[0];
   assert(
     find(".receipt").textContent.includes("₹647") &&

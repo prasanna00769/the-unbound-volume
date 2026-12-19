@@ -7,7 +7,7 @@
 ## Evidence
 
 - Node 24.24.0, npm 11.21.3. Clean cached install with npm ci --offline succeeded. The 17 Node tests passed with zero failures or skips. Strict TypeScript and Vite production build passed. Four nonfatal dependency warnings concern React Router and Lucide module directives. npm also reported a host proxy configuration warning.
-- 60 Chromium assertions passed against the Vite development server. These include 25 screen/width checks, not 60 separate user journeys. A second set of keyboard interactions and actual screenshot captures covered the populated flow.
+- 77 Chromium assertions passed against the Vite development server. These include 25 screen/width checks, not 77 separate user journeys. A second set of keyboard interactions and actual screenshot captures covered the populated flow.
 - The browser runner uses same-origin frames at 360, 390, 768, 1024 and 1440 CSS pixels. It checks document overflow, footer position, available labels, target heights, image decoding, clipped button text and checkout action position. Desktop and mobile JPEGs are 1440 × 1040 and 390 × 1000 respectively. These are viewport captures, not stitched pages.
 - The source delivery includes the tests and results. Pass means the stated behavior was observed or directly verified in code. Not Verified flags evidence that was unavailable. Fail means a required artifact is missing.
 
@@ -51,7 +51,7 @@
 | --- | --- | --- |
 | Saved, selectable, editable and new delivery address | Pass | Added and selected a second address. Editing locks Pay. Invalid fields checked in Node. |
 | Visible final amount on desktop and mobile | Pass | Sticky side panel and pinned mobile bar above footer. |
-| UPI apps and manual validation | Pass | Google Pay, PhonePe, Paytm, invalid syntax, valid ID and retry. |
+| UPI apps and manual validation | Pass | Google Pay, PhonePe and Paytm each require a valid ID. Tested empty, whitespace, malformed and valid inputs, method switching, decline and retry. Checkout rechecks the ID at submission. |
 | Card grouping, expiry, CVV and name | Pass | Four-digit groups, incomplete form lock, expired and invalid inputs, Visa receipt. |
 | Visa, Mastercard and RuPay | Pass | Tested mock prefixes. No issuer lookup or real authorization. |
 | Net banking quick picks and full mock list | Pass | Three quick picks and ten-bank selector. Completed Indian Bank payment. |

@@ -70,7 +70,7 @@ The best offer maximizes current savings. A change that invalidates the code rem
 
 Use fictional inputs only. No gateway, account or backend is involved.
 
-- **UPI** — choose Google Pay, PhonePe or Paytm. Enter `fail@upi` for a decline and retry with `reader@upi`.
+- **UPI** — enter a valid fictional ID such as `reader@upi`, including when Google Pay, PhonePe or Paytm is selected. Choosing an app alone cannot enable Pay. Try `fail@upi` for a decline, then retry with `reader@upi`. Switching away from UPI clears the ID.
 - **Card** — try `4111 1111 1111 1111`, `12/35`, `123`, Meera Rao. The demo accepts 16 digits, a current or future expiry, three CVV digits and a name. Prefixes are 4 for Visa, 51–55 or 22–27 for Mastercard and 60, 65, 81, 82 or 508 for RuPay. These are simplified display rules.
 - **Net banking** — choose a popular bank or any of the ten mock banks from the selector.
 - **Cash on delivery** — available only below ₹5,000 payable. The receipt labels the amount due on delivery.

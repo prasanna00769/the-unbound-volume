@@ -5,8 +5,14 @@ import { Addresses } from "../components/Addresses";
 import { Payments, type Payment } from "../components/Payments";
 import { useBag } from "../state/bag";
 import { money, totals } from "../utils/pricing";
-import { canCod } from "../utils/payment";
+import { canCod, validUpi } from "../utils/payment";
 import { snapshot } from "../utils/order";
+function validPayment(payment: Payment | null, payable: number) {
+  if (!payment) return false;
+  if (payment.kind === "upi") return validUpi(payment.id);
+  return payment.kind !== "cod" || canCod(payable);
+}
+
 export default function Checkout() {
   const { lines, coupon, clear, validate } = useBag();
   const t = totals(lines, coupon);
@@ -20,10 +26,10 @@ export default function Checkout() {
   useEffect(() => () => clearTimeout(timer.current), []);
   if (!lines.length && !busy) return <Navigate to="/bag" replace />;
   const allowed = canCod(t.payable);
-  const ready =
-    valid && payment && (payment.label !== "Cash on delivery" || allowed);
+  const ready = valid && validPayment(payment, t.payable);
   function pay() {
-    if (!ready || !payment || lock.current) return;
+    if (lock.current || !valid || !payment) return;
+    if (!validPayment(payment, t.payable)) return;
     lock.current = true;
     setBusy(true);
     warn("");
@@ -37,9 +43,9 @@ export default function Checkout() {
       }
       if (current.lines !== lines || current.coupon !== coupon)
         return stop("Your order changed. Review the total and try again.");
-      if (payment.fail)
+      if (payment.kind === "upi" && payment.id.trim().toLowerCase() === "fail@upi")
         return stop(
-          "Payment declined. Use reader@upi or select another method and retry.",
+          "Payment declined. Retry with reader@upi or change payment methods.",
         );
       const receipt = snapshot(lines, coupon, payment.label);
       navigate("/success", { replace: true, state: receipt });
@@ -50,7 +56,7 @@ export default function Checkout() {
     <>
       <div className="due">
         <strong>
-          {payment?.label === "Cash on delivery"
+          {payment?.kind === "cod"
             ? "Due on delivery"
             : "Amount payable"}
         </strong>
@@ -62,7 +68,7 @@ export default function Checkout() {
           ? "Processing…"
           : error
             ? "Retry payment"
-            : payment?.label === "Cash on delivery"
+            : payment?.kind === "cod"
               ? "Pay on delivery"
               : "Pay"}{" "}
         · {money(t.payable)}
@@ -80,7 +86,13 @@ export default function Checkout() {
       <div className="bag">
         <fieldset disabled={busy} aria-label="Delivery and payment">
           <Addresses onValid={setValid} />
-          <Payments allowed={allowed} choose={choose} />
+          <Payments
+            allowed={allowed}
+            choose={(next) => {
+              if (next?.kind !== payment?.kind) warn("");
+              choose(next);
+            }}
+          />
         </fieldset>
         <aside>
           <Breakdown summary={t} checkout code={coupon?.code} />
